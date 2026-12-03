@@ -1,0 +1,37 @@
+# 可移植复现环境：Python 3.8.20 + 精确 pip 包。
+#
+# 这里不再让 conda 求解 torch/CUDA/matplotlib：
+#   - 部分 conda 渠道没有精确的 matplotlib=3.7.5；
+#   - pytorch-cuda=11.8 依赖 nvidia 渠道的 cuda-cudart。
+# 因此 conda 只负责创建 Python 3.8.20，其余全部由 pip 按精确版本安装。
+#
+# 已验证平台：
+#   OS      Ubuntu 22.04.5 LTS
+#   GPU     NVIDIA GeForce RTX 4090 (24 GB)
+#   驱动    570.195.03
+#   CUDA    11.8（torch 2.0.1+cu118）
+#   cuDNN   8.x
+#   CPU     Intel Core i9-14900K（32 线程）
+#
+# 逐位一致的复现要求同一 GPU + 同一驱动/CUDA/cuDNN + 同一 torch。
+# rdkit-pypi 2021.9.5.1 是用 NumPy 1.x 编译的，必须保持 numpy==1.24.4；
+# 不要用 conda 的 rdkit，也不要把 NumPy 升到 2.x。
+name: molecule_gen
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8.20
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu118
+      - torch==2.0.1+cu118
+      - numpy==1.24.4
+      - scipy==1.10.1
+      - pandas==1.5.3
+      - matplotlib==3.7.5
+      - scikit-learn==1.3.2
+      - tqdm==4.67.1
+      - rdkit-pypi==2021.9.5.1
+      - selfies==2.2.0
+      - gensim==4.3.3

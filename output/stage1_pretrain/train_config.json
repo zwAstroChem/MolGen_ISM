@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-09-18T12:48:55.515479+00:00",
+  "script": "/sda2/liguangping/Newmoleculeproductandpredict/few-shot-learning/repro_v3/src/common/trainer.py",
+  "project_root": "/sda2/liguangping/Newmoleculeproductandpredict/few-shot-learning/repro_v3/src",
+  "python_version": "3.8.20 (default, Oct  3 2024, 15:24:27) \n[GCC 11.2.0]",
+  "resolved_paths": {
+    "data_path": "/sda2/liguangping/Newmoleculeproductandpredict/few-shot-learning/repro_v3/training_data/stage1_qm9/stage1_qm9_downsampled_v2_with_poolA_clean.txt",
+    "output_dir": "/sda2/liguangping/Newmoleculeproductandpredict/few-shot-learning/repro_v3/output/stage1_pretrain/stage1_general_pretrain_poolA",
+    "init_checkpoint": null
+  },
+  "model": {
+    "model_type": "transformer",
+    "embedding_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "max_length": 150,
+    "dropout": 0.2
+  },
+  "training": {
+    "epochs": 200,
+    "patience": 0,
+    "batch_size": 64,
+    "learning_rate": 0.0005,
+    "weight_decay": 0.001,
+    "l2_lambda": 0.0001,
+    "label_smoothing": 0.03,
+    "eval_label_smoothing": 0.0,
+    "val_ratio": 0.05,
+    "kfold": 0,
+    "seed": 42,
+    "deterministic": true,
+    "device": "cuda",
+    "num_workers": 0,
+    "grad_accum_steps": 1
+  },
+  "augmentation": {
+    "augment": 3,
+    "val_augment": 1,
+    "use_group_tokens": false,
+    "dynamic_augment": false,
+    "augment_min": 1,
+    "augment_max": 12,
+    "diversity_sample_size": 32
+  },
+  "freezing": {
+    "freeze_backbone_epochs": 0,
+    "freeze_embeddings": true,
+    "frozen_phase_lr_scale": 0.5,
+    "unfreeze_transition_epochs": 1,
+    "unfreeze_transition_lr_scale": 0.5,
+    "unfreeze_exp_avg_sq_init": 1.0
+  },
+  "features": {
+    "training_stage": "stage1_general_pretrain",
+    "reuse_vocab_from_checkpoint": false,
+    "vocab_from_checkpoint": null,
+    "disable_vocab_expansion": false,
+    "track_train_eval_loss": true,
+    "no_plot_curves": false,
+    "full_data": false
+  },
+  "canonical_duplicates_removed": 0,
+  "data_profile": "/sda2/liguangping/Newmoleculeproductandpredict/few-shot-learning/repro_v3/output/stage1_pretrain/stage1_general_pretrain_poolA/data_profile.json"
+}

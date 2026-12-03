@@ -1,0 +1,64 @@
+{
+  "generated_at": "2026-11-01T17:28:28.169569+00:00",
+  "script": "/root/autodl-tmp/molecular_generation_v2/src/train/trainer.py",
+  "project_root": "/root/autodl-tmp/molecular_generation_v2/src",
+  "python_version": "3.8.20 | packaged by conda-forge | (default, Sep 30 2024, 17:52:49) \n[GCC 13.3.0]",
+  "resolved_paths": {
+    "data_path": "/root/autodl-tmp/molecular_generation_v2/training_data/stage3_targets/L483.txt",
+    "output_dir": "/root/autodl-tmp/molecular_generation_v2/output/stage3_l483",
+    "init_checkpoint": "/root/autodl-tmp/molecular_generation_v2/output/stage2_l483/best_model.pt"
+  },
+  "model": {
+    "model_type": "transformer",
+    "embedding_dim": 128,
+    "hidden_dim": 256,
+    "num_layers": 4,
+    "num_heads": 4,
+    "max_length": 150,
+    "dropout": 0.12
+  },
+  "training": {
+    "epochs": 80,
+    "patience": 0,
+    "batch_size": 4,
+    "learning_rate": 5e-05,
+    "weight_decay": 0.0005,
+    "l2_lambda": 0.0001,
+    "label_smoothing": 0.05,
+    "eval_label_smoothing": 0.0,
+    "val_ratio": 0.15,
+    "kfold": 0,
+    "seed": 42,
+    "deterministic": true,
+    "device": "cuda",
+    "num_workers": 0,
+    "grad_accum_steps": 1
+  },
+  "augmentation": {
+    "augment": 2,
+    "val_augment": 5,
+    "use_group_tokens": false,
+    "dynamic_augment": false,
+    "augment_min": 1,
+    "augment_max": 12,
+    "diversity_sample_size": 32
+  },
+  "freezing": {
+    "freeze_backbone_epochs": 5,
+    "freeze_embeddings": true,
+    "frozen_phase_lr_scale": 0.5,
+    "unfreeze_transition_epochs": 1,
+    "unfreeze_transition_lr_scale": 0.5,
+    "unfreeze_exp_avg_sq_init": 1.0
+  },
+  "features": {
+    "training_stage": "stage3_l483_finetune",
+    "reuse_vocab_from_checkpoint": true,
+    "vocab_from_checkpoint": null,
+    "disable_vocab_expansion": false,
+    "track_train_eval_loss": true,
+    "full_data": true
+  },
+  "canonical_duplicates_removed": 0,
+  "data_profile": "/root/autodl-tmp/molecular_generation_v2/output/stage3_l483/data_profile.json"
+}

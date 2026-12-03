@@ -1,0 +1,59 @@
+{
+  "n_molecules": 262,
+  "heavy_atoms": {
+    "mean": 4.099,
+    "median": 4.0,
+    "min": 0,
+    "max": 14,
+    "histogram": {
+      "0": 1,
+      "1": 23,
+      "2": 44,
+      "3": 48,
+      "4": 48,
+      "5": 42,
+      "6": 21,
+      "7": 16,
+      "8": 10,
+      "9": 2,
+      "10": 2,
+      "11": 1,
+      "12": 3,
+      "14": 1
+    }
+  },
+  "topology": {
+    "linear": 240,
+    "linear_pct": 91.6,
+    "cyclic": 22,
+    "cyclic_pct": 8.4
+  },
+  "charge": {
+    "neutral": 220,
+    "neutral_pct": 83.97,
+    "charged": 42,
+    "charged_pct": 16.03
+  },
+  "elements": {
+    "contains_metal": 32,
+    "contains_si": 16,
+    "row_hits": {
+      "Al": 5,
+      "C": 218,
+      "Ca": 2,
+      "Cl": 7,
+      "F": 3,
+      "Fe": 3,
+      "H": 2,
+      "K": 2,
+      "Mg": 15,
+      "N": 105,
+      "Na": 3,
+      "O": 68,
+      "P": 9,
+      "S": 30,
+      "Si": 16,
+      "Ti": 2
+    }
+  }
+}

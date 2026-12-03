@@ -1,0 +1,17 @@
+# 训练 + 生成 + 后处理 全部依赖（pip 版）
+# 版本与实测复现环境逐项一致。
+#
+# torch 必须从 cu118 源解析；直接 pip install torch==2.0.1 可能会得到
+# 其他 CUDA/CPU 构建。下面的 --extra-index-url 让 pip 找到 2.0.1+cu118。
+--extra-index-url https://download.pytorch.org/whl/cu118
+torch==2.0.1+cu118
+numpy==1.24.4
+scipy==1.10.1
+pandas==1.5.3
+matplotlib==3.7.5
+scikit-learn==1.3.2
+# RDKit 用 pip 的 rdkit-pypi 包（实测环境即为此包；不是 conda 的 rdkit）
+rdkit-pypi==2021.9.5.1
+selfies==2.2.0
+gensim==4.3.3
+tqdm==4.67.1
